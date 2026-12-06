@@ -293,7 +293,7 @@ def mu(**data):
     )]
     lmu=[steady[k]['state'][1]/steady[k]['state'][2] for k in steady.keys()]
     x=sum(h*y for h,y in zip(hh,lmu))/sum(hh)
-    return x*chi(**data)
+    return x
     
     
 def lamb(**kwargs):
