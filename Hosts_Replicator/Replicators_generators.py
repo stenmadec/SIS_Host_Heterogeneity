@@ -223,12 +223,10 @@ def chi(**data):
     return 1/sum(X)
 def Xi1(**data):
     steady=Steady(**data)
-    x=sum(q*steady['theta']*s/(r+g) for k,(r,g,b,s,q) in enumerate(zip(data['r'],
-                                              data['gamma'],
-                                              data['beta'],
-                                              data['sigma'],
-                                              data['q'])))
+    x=sum(q*steady['theta']*steady[k]['state'][0]/(r+g)
+          for k,(r,g,q) in enumerate(zip(data['r'], data['gamma'], data['q'])))
     return x*chi(**data)
+    
 def Xi2(**data):
     steady=Steady(**data)
     x=sum(q*steady[k]['state'][1]*(1-0.5*steady[k]['state'][2]/(1-steady[k]['state'][0]))/(r+g)
