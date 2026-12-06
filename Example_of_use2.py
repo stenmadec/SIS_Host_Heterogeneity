@@ -4,6 +4,8 @@ Created on Wed Nov 11 14:32:30 2026
 
 @author: stenm
 """
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import networkx as nx
 import numpy as np
 import Hosts_Replicator as hr

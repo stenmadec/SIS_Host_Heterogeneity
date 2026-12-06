@@ -4,7 +4,8 @@ Created on Wed Nov 11 17:20:00 2026
 
 @author: stenm
 """
-
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import matplotlib.pyplot as plt
 import Hosts_Replicator as hr
@@ -20,8 +21,8 @@ import Hosts_Replicator as hr
 ## - Heterogeneous -> equilibrium  ##
 #####################################
 
-I_want_random = False # Set to True to explore new random matrices var_a
-seed0 = 87716        # Seed giving a clear transition from cycle to equilibrium
+I_want_random = True# Set to True to explore new random matrices var_a
+seed0 = 10449        # Seed giving a clear transition from cycle to equilibrium
 
 if I_want_random:
     seed_use = np.random.randint(0, 100000)
